@@ -197,8 +197,8 @@ class EconomicCalendarBot:
             today = datetime.now()
             dt = datetime.combine(today.date(), parsed_time)
             
-            eastern = pytz.timezone('America/New_York')
-            dt = eastern.localize(dt)
+            utc = pytz.timezone('UTC')
+            dt = utc.localize(dt)
             
             ist_dt = dt.astimezone(self.timezone)
             return ist_dt.strftime('%I:%M %p')
